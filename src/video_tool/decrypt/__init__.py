@@ -1,0 +1,1 @@
+"""Decryption adapters. Keys are supplied by the user; nothing is guessed or searched."""

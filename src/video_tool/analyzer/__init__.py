@@ -1,0 +1,1 @@
+"""Analysis modules. Each one is independent and returns a structured result."""

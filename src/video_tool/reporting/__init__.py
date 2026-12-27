@@ -1,0 +1,1 @@
+"""Report generation (JSON + TXT). Never overwrites an existing report."""
