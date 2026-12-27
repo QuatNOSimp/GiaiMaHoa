@@ -1,0 +1,7 @@
+# MP4 Analyzer & Recovery Tool - Phase 1 + Phase 2
+# Phase 1 (analysis) runs on the Python 3.11+ standard library only.
+# EXTERNAL TOOLS (not Python packages): ffmpeg, ffprobe
+
+cryptography>=42.0,<46   # Phase 2 AES-CBC/CTR/GCM. Never hand-rolled crypto.
+pytest>=7.4,<9           # development / testing only
+tkinterdnd2>=0.4.3,<1    # optional Windows drag-and-drop GUI
