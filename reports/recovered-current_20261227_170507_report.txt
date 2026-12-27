@@ -1,0 +1,243 @@
+==============================================================================
+                    MP4 ANALYZER - PHASE 1 ANALYSIS REPORT                    
+==============================================================================
+
+==============================================================================
+1. GENERAL INFORMATION
+==============================================================================
+  Application               : MP4 Analyzer v1.0.0 (Phase 1)
+  Analysis timestamp        : 2026-12-27T17:05:07+07:00
+  UTC timestamp             : 2026-12-27T10:05:07+00:00
+  Duration (s)              : 0.053
+  Overall status            : COMPLETED_WITH_WARNINGS
+  Python                    : 3.12.0
+  Platform                  : Windows-11-10.0.26300-SP0
+  FFprobe                   : UNKNOWN
+  FFmpeg                    : UNKNOWN
+  Mode                      : READ-ONLY (original file is never modified)
+
+  Module execution:
+    - file_inspector         OK       0.03s 
+    - signature_detector     OK       0.0s 
+    - mp4_structure          OK       0.001s 
+    - ffprobe_analyzer       SKIPPED  0.0s 
+    - codec_analyzer         SKIPPED  0.0s 
+    - encryption_detector    OK       0.013s 
+    - integrity_checker      OK       0.0s 
+
+==============================================================================
+2. FILE INFORMATION
+==============================================================================
+  File name                 : recovered-current.mp4
+  Path                      : C:\Users\HP4\.copilot\session-state\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\files\recovered-current.mp4
+  Extension                 : .mp4
+  Size (bytes)              : 15838153
+  Size (human)              : 15.10 MiB
+  Size (KB/MB/GB)           : 15466.946 / 15.104 / 0.01475
+  Created                   : 2026-12-27T17:05:00+07:00
+  Modified                  : 2026-12-27T17:05:01+07:00
+  Timestamp note            : created_at from st_birthtime.
+  SHA-256                   : 841ec893a2d419b14fab3050485935232178a57d4070637b06e3639361fc8d3a
+  SHA-256 status            : OK
+  Regular file              : True
+  Readable                  : True
+  Empty                     : False
+  (no findings)
+
+==============================================================================
+3. SIGNATURE ANALYSIS
+==============================================================================
+  Detected format           : MP4 / ISO Base Media (ISOBMFF)
+  Signature status          : MATCH_MP4
+  ISOBMFF family            : True
+  Confidence                : HIGH
+  Truncation hint           : False
+  First 64 bytes (hex)      : 00 00 00 20 66 74 79 70 69 73 6f 6d 00 00 02 00 69 73 6f 6d 69 73 6f 32 61 76 63 31 6d 70 34 31 00 00 00 08 66 72 65 65 00 f1 7a d8 6d 64 61 74 dc 00 4c 61 76 63 36 31 2e 33 2e 31 30 30 00 42
+  First 64 bytes (ascii)    : ... ftypisom....isomiso2avc1mp41....free..z.mdat..Lavc61.3.100.B
+  Diagnostic                : Top-level 'ftyp' box found (major brand 'isom'). Signature matches ISOBMFF; container validity is decided by the structure module.
+  Brands                    : {'major_brand': 'isom', 'minor_version': 512, 'compatible_brands': ['isom', 'iso2', 'avc1', 'mp41', 'free', 'mdat', 'vc61', '.3.1']}
+  [INFO] SIGNATURE_NOT_VALIDATION: A matching signature does not prove the container is valid or complete.
+
+==============================================================================
+4. MP4 CONTAINER ANALYSIS
+==============================================================================
+  Container format          : MP4 / ISO Base Media (ISOBMFF)
+  Structure status          : VALID_STRUCTURE
+  Box count                 : 55
+  Top-level order           : ftyp, free, mdat, moov, bdve
+  ftyp / moov / mdat        : True / True / True
+  moov after mdat           : True
+  Fragmented                : False
+  Track count               : 2
+  Unknown box types         : bdve
+  Parsed bytes              : 15838153 / 15838153
+  [INFO] MOOV_AFTER_MDAT: 'moov' is placed after 'mdat' (not fast-start; fine for local playback).
+  [INFO] UNKNOWN_BOXES: Unknown box types present; extension boxes are not errors by themselves.
+      evidence: types=['bdve']
+
+==============================================================================
+5. BOX STRUCTURE
+==============================================================================
+  TYPE             OFFSET         SIZE  HDR  FLAGS / PATH
+  ------------------------------------------------------------------------------
+  ftyp                  0           32    8  /ftyp 
+                                                 major_brand=isom, minor_version=512, compatible_brands=['isom', 'iso2', 'avc1', 'mp41']
+  free                 32            8    8  /free 
+  mdat                 40     15825624    8  /mdat 
+  moov           15825664        12421    8  /moov 
+  mvhd           15825672          108    8    /moov/mvhd 
+                                                   version=0, timescale=1000, duration=15604, duration_seconds=15.604
+  trak           15825780         3907    8    /moov/trak 
+  tkhd           15825788           92    8      /moov/trak/tkhd 
+                                                     version=0, track_id=1, duration=15600, width=1920.0, height=1080.0, enabled=True
+  edts           15825880           36    8      /moov/trak/edts 
+  elst           15825888           28    8        /moov/trak/edts/elst 
+  mdia           15825916         3771    8      /moov/trak/mdia 
+  mdhd           15825924           32    8        /moov/trak/mdia/mdhd 
+                                                       version=0, timescale=15360, duration=239616, language=und, duration_seconds=15.6
+  hdlr           15825956           45    8        /moov/trak/mdia/hdlr 
+                                                       handler_type=vide, name=VideoHandler
+  minf           15826001         3686    8        /moov/trak/mdia/minf 
+  vmhd           15826009           20    8          /moov/trak/mdia/minf/vmhd 
+  dinf           15826029           36    8          /moov/trak/mdia/minf/dinf 
+  dref           15826037           28    8            /moov/trak/mdia/minf/dinf/dref 
+  stbl           15826065         3622    8          /moov/trak/mdia/minf/stbl 
+  stsd           15826073          210    8            /moov/trak/mdia/minf/stbl/stsd 
+                                                           entry_count=1
+  avc1           15826089          194    8              /moov/trak/mdia/minf/stbl/stsd/avc1 
+  avcC           15826175           69    8                /moov/trak/mdia/minf/stbl/stsd/avc1/avcC 
+  colr           15826244           19    8                /moov/trak/mdia/minf/stbl/stsd/avc1/colr 
+  btrt           15826263           20    8                /moov/trak/mdia/minf/stbl/stsd/avc1/btrt 
+  stts           15826283           24    8            /moov/trak/mdia/minf/stbl/stts 
+                                                           entry_count=1
+  stss           15826307           32    8            /moov/trak/mdia/minf/stbl/stss 
+                                                           entry_count=4
+  stsc           15826339           88    8            /moov/trak/mdia/minf/stbl/stsc 
+                                                           entry_count=6
+  stsz           15826427         1892    8            /moov/trak/mdia/minf/stbl/stsz 
+                                                           sample_size=0, sample_count=468
+  stco           15828319         1368    8            /moov/trak/mdia/minf/stbl/stco 
+                                                           entry_count=338
+  trak           15829687         8101    8    /moov/trak 
+  tkhd           15829695           92    8      /moov/trak/tkhd 
+                                                     version=0, track_id=2, duration=15604, width=0.0, height=0.0, enabled=True
+  edts           15829787           36    8      /moov/trak/edts 
+  elst           15829795           28    8        /moov/trak/edts/elst 
+  mdia           15829823         7965    8      /moov/trak/mdia 
+  mdhd           15829831           32    8        /moov/trak/mdia/mdhd 
+                                                       version=0, timescale=44100, duration=689153, language=und, duration_seconds=15.627052
+  hdlr           15829863           45    8        /moov/trak/mdia/hdlr 
+                                                       handler_type=soun, name=SoundHandler
+  minf           15829908         7880    8        /moov/trak/mdia/minf 
+  smhd           15829916           16    8          /moov/trak/mdia/minf/smhd 
+  dinf           15829932           36    8          /moov/trak/mdia/minf/dinf 
+  dref           15829940           28    8            /moov/trak/mdia/minf/dinf/dref 
+  stbl           15829968         7820    8          /moov/trak/mdia/minf/stbl 
+  stsd           15829976          126    8            /moov/trak/mdia/minf/stbl/stsd 
+                                                           entry_count=1
+  mp4a           15829992          110    8              /moov/trak/mdia/minf/stbl/stsd/mp4a 
+  esds           15830028           54    8                /moov/trak/mdia/minf/stbl/stsd/mp4a/esds 
+  btrt           15830082           20    8                /moov/trak/mdia/minf/stbl/stsd/mp4a/btrt 
+  stts           15830102           40    8            /moov/trak/mdia/minf/stbl/stts 
+                                                           entry_count=3
+  stsc           15830142         3520    8            /moov/trak/mdia/minf/stbl/stsc 
+                                                           entry_count=292
+  stsz           15833662         2712    8            /moov/trak/mdia/minf/stbl/stsz 
+                                                           sample_size=0, sample_count=673
+  stco           15836374         1360    8            /moov/trak/mdia/minf/stbl/stco 
+                                                           entry_count=336
+  sgpd           15837734           26    8            /moov/trak/mdia/minf/stbl/sgpd 
+  sbgp           15837760           28    8            /moov/trak/mdia/minf/stbl/sbgp 
+  udta           15837788          297    8    /moov/udta 
+  meta           15837796          289    8      /moov/udta/meta 
+                                                     meta_layout=FullBox (4-byte version/flags skipped)
+  hdlr           15837808           33    8        /moov/udta/meta/hdlr 
+                                                       handler_type=mdta, name=
+  keys           15837841           93    8        /moov/udta/meta/keys 
+  ilst           15837934          151    8        /moov/udta/meta/ilst 
+  bdve           15838085           68    8  /bdve 
+
+==============================================================================
+6. VIDEO STREAM ANALYSIS
+==============================================================================
+  (no video stream reported)
+
+==============================================================================
+7. AUDIO STREAM ANALYSIS
+==============================================================================
+  (no audio stream reported)
+
+==============================================================================
+8. CODEC COMPATIBILITY
+==============================================================================
+  Summary                   : 
+  [INFO] CODEC_SKIPPED: No FFprobe stream data available; codec analysis not performed.
+
+==============================================================================
+9. ENCRYPTION ANALYSIS
+==============================================================================
+  Status                    : NOT_DETECTED
+  Evidence confidence       : HIGH
+  Algorithm claim           : NONE DECLARED
+  Claim basis               : NONE
+  Key length                : UNKNOWN
+  Entropy mean/max          : 7.9968 / 7.997 bits/byte
+      High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material.
+  NOTE: High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material.
+  NOTE: No CENC/DRM markers found in the parsed boxes. This does not exclude protection applied outside the MP4 container (transport or application level).
+  [INFO] ENTROPY_INFO: Mean payload entropy 7.9968 bits/byte. High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material.
+      evidence: mean_bits_per_byte=7.9968, max_bits_per_byte=7.997, windows=8
+
+==============================================================================
+10. INTEGRITY ANALYSIS
+==============================================================================
+  Integrity status          : INCONCLUSIVE
+  Verdict                   : INCONCLUSIVE
+  [PASS   ] non_empty_file           15838153 bytes present.
+  [PASS   ] content_is_media         Signature: MP4 / ISO Base Media (ISOBMFF).
+  [PASS   ] box_boundaries           All parsed boxes have valid sizes and boundaries.
+  [PASS   ] truncated_boxes          No box declares data beyond the file end.
+  [PASS   ] required_boxes           Required top-level boxes present (or fragmented layout).
+  [PASS   ] byte_coverage            Top-level boxes cover the whole file.
+  [SKIPPED] ffprobe_metadata         FFprobe did not run.
+  [SKIPPED] ffmpeg_decode            FFmpeg not available; decode check not performed.
+  ------------------------------------------------------------------------------
+  Decode executed           : False
+  Decode scope              : full file
+  Return code               : UNKNOWN
+  Timed out                 : False
+  stderr lines              : 0
+  Note                      : FFmpeg executable not found.
+  [INFO] SINGLE_FAILURE_NOT_FINAL: One failed check does not prove the whole file is unusable; see the per-check results.
+
+==============================================================================
+11. ERROR LOG SUMMARY
+==============================================================================
+  (no module-level errors)
+  signature| Top-level 'ftyp' box found (major brand 'isom'). Signature matches ISOBMFF; container validity is decided by the structure module.
+
+==============================================================================
+12. FINAL DIAGNOSIS
+==============================================================================
+  Primary issue             : Inconclusive: not all checks could run
+  Severity                  : INFO
+  Confidence                : LOW
+  Possible causes:
+    - FFprobe is not installed, so stream-level facts are unknown.
+  Scope note: Conclusions are limited to the evidence collected in this run.
+
+==============================================================================
+13. RECOMMENDED ACTIONS
+==============================================================================
+  1. Install FFmpeg/FFprobe and re-run the analysis for a complete report.
+
+------------------------------------------------------------------------------
+LIMITATIONS
+  - Phase 1 is read-only: no repair, no decryption, no DRM bypass.
+  - Structural validity is not full ISO conformance validation.
+  - Entropy is a statistical indicator, never proof of encryption.
+  - Absence of findings only covers the checks that actually ran.
+
+==============================================================================
+End of report - Phase 1 performs analysis only.
+==============================================================================

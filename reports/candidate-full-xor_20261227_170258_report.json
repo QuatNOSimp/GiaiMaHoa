@@ -1,0 +1,576 @@
+{
+  "application": {
+    "name": "MP4 Analyzer",
+    "phase": 1,
+    "version": "1.0.0"
+  },
+  "analysis": {
+    "timestamp": "2026-12-27T17:02:58+07:00",
+    "timestamp_utc": "2026-12-27T10:02:58+00:00",
+    "duration_seconds": 0.056,
+    "status": "COMPLETED_WITH_WARNINGS",
+    "input_path": "C:\\Users\\HP4\\.copilot\\session-state\\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\\files\\candidate-full-xor.mp4",
+    "modules": [
+      {
+        "module": "file_inspector",
+        "status": "OK",
+        "duration_seconds": 0.032
+      },
+      {
+        "module": "signature_detector",
+        "status": "OK",
+        "duration_seconds": 0.0
+      },
+      {
+        "module": "mp4_structure",
+        "status": "PARTIAL",
+        "duration_seconds": 0.0
+      },
+      {
+        "module": "ffprobe_analyzer",
+        "status": "SKIPPED",
+        "duration_seconds": 0.0
+      },
+      {
+        "module": "codec_analyzer",
+        "status": "SKIPPED",
+        "duration_seconds": 0.0
+      },
+      {
+        "module": "encryption_detector",
+        "status": "OK",
+        "duration_seconds": 0.014
+      },
+      {
+        "module": "integrity_checker",
+        "status": "OK",
+        "duration_seconds": 0.0
+      }
+    ],
+    "report_files": {
+      "json": null,
+      "txt": null
+    }
+  },
+  "environment": {
+    "python_version": "3.12.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "ffmpeg": null,
+    "ffprobe": null,
+    "ffprobe_version": null
+  },
+  "file": {
+    "input_path": "C:\\Users\\HP4\\.copilot\\session-state\\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\\files\\candidate-full-xor.mp4",
+    "resolved_path": "C:\\Users\\HP4\\.copilot\\session-state\\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\\files\\candidate-full-xor.mp4",
+    "name": "candidate-full-xor.mp4",
+    "stem": "candidate-full-xor",
+    "extension": ".mp4",
+    "exists": true,
+    "is_regular_file": true,
+    "readable": true,
+    "is_empty": false,
+    "size_bytes": 15838153,
+    "size_kb": 15466.946,
+    "size_mb": 15.104,
+    "size_gb": 0.01475,
+    "size_human": "15.10 MiB",
+    "created_at": "2026-12-27T17:02:54+07:00",
+    "modified_at": "2026-12-27T17:02:54+07:00",
+    "accessed_at": "2026-12-27T17:02:54+07:00",
+    "timestamp_note": "created_at from st_birthtime.",
+    "sha256": "cffe730a11363b930b732a2c19b80f462e3b8031c326339eaafd0b443fd97f1f",
+    "sha256_status": "OK",
+    "status": "OK",
+    "findings": [],
+    "errors": [],
+    "path": "C:\\Users\\HP4\\.copilot\\session-state\\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\\files\\candidate-full-xor.mp4"
+  },
+  "signature": {
+    "detected_format": "MP4 / ISO Base Media (ISOBMFF)",
+    "format_family": "isobmff",
+    "signature_status": "MATCH_MP4",
+    "is_isobmff": true,
+    "confidence": "HIGH",
+    "evidence": [
+      {
+        "offset": 0,
+        "hex": "00 00 00 20 66 74 79 70 69 73 6f 6d 00 00 02 00 69 73 6f 6d 69 73 6f 32 61 76 63 31 6d 70 34 31 00 00 00 08 66 72 65 65 00 f1 7a d8 6d 64 61 74 dc 00 4c 61 76 63 36 31 2e 33 2e 31 30 30 00 42",
+        "note": "first 64 bytes"
+      },
+      {
+        "offset": 0,
+        "box": {
+          "type": "ftyp",
+          "offset": 0,
+          "declared_size": 32,
+          "header_size": 8,
+          "size_field": 32,
+          "known_type": true,
+          "exceeds_file": false
+        }
+      },
+      {
+        "offset": 8,
+        "brands": {
+          "major_brand": "isom",
+          "minor_version": 512,
+          "compatible_brands": [
+            "isom",
+            "iso2",
+            "avc1",
+            "mp41",
+            "free",
+            "mdat",
+            "vc61",
+            ".3.1"
+          ]
+        }
+      }
+    ],
+    "head_hex": "00 00 00 20 66 74 79 70 69 73 6f 6d 00 00 02 00 69 73 6f 6d 69 73 6f 32 61 76 63 31 6d 70 34 31 00 00 00 08 66 72 65 65 00 f1 7a d8 6d 64 61 74 dc 00 4c 61 76 63 36 31 2e 33 2e 31 30 30 00 42",
+    "head_ascii": "... ftypisom....isomiso2avc1mp41....free..z.mdat..Lavc61.3.100.B",
+    "first_box": {
+      "type": "ftyp",
+      "offset": 0,
+      "declared_size": 32,
+      "header_size": 8,
+      "size_field": 32,
+      "known_type": true,
+      "exceeds_file": false
+    },
+    "brands": {
+      "major_brand": "isom",
+      "minor_version": 512,
+      "compatible_brands": [
+        "isom",
+        "iso2",
+        "avc1",
+        "mp41",
+        "free",
+        "mdat",
+        "vc61",
+        ".3.1"
+      ]
+    },
+    "truncated_hint": false,
+    "diagnostic": "Top-level 'ftyp' box found (major brand 'isom'). Signature matches ISOBMFF; container validity is decided by the structure module.",
+    "status": "OK",
+    "findings": [
+      {
+        "severity": "INFO",
+        "code": "SIGNATURE_NOT_VALIDATION",
+        "message": "A matching signature does not prove the container is valid or complete.",
+        "evidence": {}
+      }
+    ]
+  },
+  "container": {
+    "analyzed": true,
+    "is_isobmff": true,
+    "structure_status": "INVALID_STRUCTURE",
+    "file_size": 15838153,
+    "boxes": [
+      {
+        "type": "ftyp",
+        "offset": 0,
+        "size": 32,
+        "header_size": 8,
+        "end": 32,
+        "parent": "",
+        "path": "/ftyp",
+        "depth": 0,
+        "index": 0,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "major_brand": "isom",
+          "minor_version": 512,
+          "compatible_brands": [
+            "isom",
+            "iso2",
+            "avc1",
+            "mp41"
+          ]
+        }
+      },
+      {
+        "type": "free",
+        "offset": 32,
+        "size": 8,
+        "header_size": 8,
+        "end": 40,
+        "parent": "",
+        "path": "/free",
+        "depth": 0,
+        "index": 1,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "mdat",
+        "offset": 40,
+        "size": 15825624,
+        "header_size": 8,
+        "end": 15825664,
+        "parent": "",
+        "path": "/mdat",
+        "depth": 0,
+        "index": 2,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "UWWN",
+        "offset": 15825664,
+        "size": 943196349,
+        "header_size": 8,
+        "end": 15838153,
+        "parent": "",
+        "path": "/UWWN",
+        "depth": 0,
+        "index": 3,
+        "valid": false,
+        "truncated": true,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [
+          "declared end 959022013 exceeds boundary 15838153"
+        ],
+        "details": {}
+      }
+    ],
+    "box_count": 4,
+    "top_level": [
+      "ftyp",
+      "free",
+      "mdat",
+      "UWWN"
+    ],
+    "has_ftyp": true,
+    "has_moov": false,
+    "has_mdat": true,
+    "moov_offset": null,
+    "mdat_offset": 40,
+    "moov_after_mdat": false,
+    "fragmented": false,
+    "track_count": 0,
+    "unknown_box_types": [
+      "UWWN"
+    ],
+    "parsed_bytes": 15838153,
+    "unparsed_regions": [
+      {
+        "start": 15825664,
+        "end": 15838153,
+        "reason": "invalid box"
+      }
+    ],
+    "warnings": [
+      "Box 'UWWN' at offset 15825664 is invalid: declared end 959022013 exceeds boundary 15838153",
+      "No 'moov' box: the movie metadata is missing (unplayable/truncated)."
+    ],
+    "limits": {
+      "max_depth": 16,
+      "max_boxes": 200000
+    },
+    "status": "PARTIAL",
+    "findings": [
+      {
+        "severity": "ERROR",
+        "code": "INVALID_BOX",
+        "message": "Box 'UWWN' at offset 15825664 is invalid: declared end 959022013 exceeds boundary 15838153",
+        "evidence": {
+          "offset": 15825664,
+          "declared_size": 943196349,
+          "boundary": 15838153
+        }
+      },
+      {
+        "severity": "ERROR",
+        "code": "MISSING_MOOV",
+        "message": "No 'moov' box: the movie metadata is missing (unplayable/truncated).",
+        "evidence": {}
+      },
+      {
+        "severity": "INFO",
+        "code": "UNKNOWN_BOXES",
+        "message": "Unknown box types present; extension boxes are not errors by themselves.",
+        "evidence": {
+          "types": [
+            "UWWN"
+          ]
+        }
+      }
+    ],
+    "format": "MP4 / ISO Base Media (ISOBMFF)"
+  },
+  "streams": [],
+  "format_metadata": {},
+  "codec_analysis": {
+    "analyzed": false,
+    "video": [],
+    "audio": [],
+    "subtitle": [],
+    "decoder_support": {},
+    "compatibility": [],
+    "summary": "",
+    "status": "SKIPPED",
+    "findings": [
+      {
+        "severity": "INFO",
+        "code": "CODEC_SKIPPED",
+        "message": "No FFprobe stream data available; codec analysis not performed.",
+        "evidence": {}
+      }
+    ]
+  },
+  "encryption_analysis": {
+    "status": "INCONCLUSIVE",
+    "confidence": "LOW",
+    "evidence": [],
+    "protection_schemes": [],
+    "drm_systems": [],
+    "encrypted_sample_entries": [],
+    "key_ids": [],
+    "algorithm_claim": {
+      "algorithm": null,
+      "basis": "NONE",
+      "certainty": "UNKNOWN",
+      "key_length": "UNKNOWN",
+      "note": "No algorithm is asserted without protection-scheme metadata."
+    },
+    "entropy": {
+      "sampled": true,
+      "region": "mdat payload",
+      "windows": 8,
+      "window_size": 65536,
+      "mean_bits_per_byte": 7.9968,
+      "max_bits_per_byte": 7.997,
+      "min_bits_per_byte": 7.996,
+      "interpretation": "Statistical indicator only (max is 8.0).",
+      "disclaimer": "High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material."
+    },
+    "notes": [
+      "High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material."
+    ],
+    "recommendations": [],
+    "module_status": "OK",
+    "findings": [
+      {
+        "severity": "WARNING",
+        "code": "ENC_STRUCTURE_DAMAGED",
+        "message": "Container structure is damaged/incomplete; encryption state cannot be decided.",
+        "evidence": {}
+      },
+      {
+        "severity": "INFO",
+        "code": "ENTROPY_INFO",
+        "message": "Mean payload entropy 7.9968 bits/byte. High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material.",
+        "evidence": {
+          "mean_bits_per_byte": 7.9968,
+          "max_bits_per_byte": 7.997,
+          "windows": 8
+        }
+      }
+    ]
+  },
+  "integrity_analysis": {
+    "status": "ERRORS",
+    "verdict": "STRUCTURALLY_DAMAGED",
+    "checks": [
+      {
+        "check": "non_empty_file",
+        "result": "PASS",
+        "detail": "15838153 bytes present.",
+        "evidence": {}
+      },
+      {
+        "check": "content_is_media",
+        "result": "PASS",
+        "detail": "Signature: MP4 / ISO Base Media (ISOBMFF).",
+        "evidence": {}
+      },
+      {
+        "check": "box_boundaries",
+        "result": "FAIL",
+        "detail": "1 invalid box(es).",
+        "evidence": {
+          "offsets": [
+            15825664
+          ]
+        }
+      },
+      {
+        "check": "truncated_boxes",
+        "result": "FAIL",
+        "detail": "1 box(es) cut by end of file.",
+        "evidence": {
+          "offsets": [
+            15825664
+          ]
+        }
+      },
+      {
+        "check": "required_boxes",
+        "result": "FAIL",
+        "detail": "Missing boxes: moov.",
+        "evidence": {}
+      },
+      {
+        "check": "byte_coverage",
+        "result": "PASS",
+        "detail": "Top-level boxes cover the whole file.",
+        "evidence": {}
+      },
+      {
+        "check": "ffprobe_metadata",
+        "result": "SKIPPED",
+        "detail": "FFprobe did not run.",
+        "evidence": {}
+      },
+      {
+        "check": "ffmpeg_decode",
+        "result": "SKIPPED",
+        "detail": "FFmpeg not available; decode check not performed.",
+        "evidence": {}
+      }
+    ],
+    "decode_check": {
+      "executed": false,
+      "command": [],
+      "returncode": null,
+      "timed_out": false,
+      "scope": "full file",
+      "stderr_line_count": 0,
+      "categories": {},
+      "note": "FFmpeg executable not found."
+    },
+    "error_summary": {},
+    "incomplete_download_indicators": [
+      "Declared box sizes exceed the available bytes.",
+      "Missing 'moov': metadata never written/downloaded."
+    ],
+    "module_status": "OK",
+    "findings": [
+      {
+        "severity": "INFO",
+        "code": "SINGLE_FAILURE_NOT_FINAL",
+        "message": "One failed check does not prove the whole file is unusable; see the per-check results.",
+        "evidence": {}
+      },
+      {
+        "severity": "WARNING",
+        "code": "INCOMPLETE_DOWNLOAD_SIGNS",
+        "message": "Indicators consistent with an incomplete or failed download.",
+        "evidence": {
+          "indicators": [
+            "Declared box sizes exceed the available bytes.",
+            "Missing 'moov': metadata never written/downloaded."
+          ]
+        }
+      }
+    ]
+  },
+  "diagnosis": {
+    "primary_issue": "MP4 container is structurally damaged or truncated",
+    "severity": "ERROR",
+    "confidence": "HIGH",
+    "possible_causes": [
+      "Box sizes/offsets are invalid or exceed the file size.",
+      "The transfer stopped before the file was complete.",
+      "At least one box is cut by the end of file."
+    ],
+    "recommendations": [
+      "Compare SHA-256 with the source copy.",
+      "Re-transfer the file using a resumable method.",
+      "Keep the original untouched; work on a copy for any future repair (Phase 2)."
+    ],
+    "evidence_modules": [
+      "mp4_structure"
+    ],
+    "scope_note": "Conclusions are limited to the evidence collected in this run."
+  },
+  "errors": [],
+  "config": {
+    "source_path": "D:\\HungQuoc\\GiaiMaHoa\\config\\config.example.toml",
+    "local_overlay": "D:\\HungQuoc\\GiaiMaHoa\\config\\config.local.toml",
+    "general": {
+      "output_directory": "D:\\HungQuoc\\GiaiMaHoa\\output\\recovered",
+      "temporary_directory": "D:\\HungQuoc\\GiaiMaHoa\\output\\temporary",
+      "report_directory": "D:\\HungQuoc\\GiaiMaHoa\\reports",
+      "log_directory": "D:\\HungQuoc\\GiaiMaHoa\\logs",
+      "preserve_original": true
+    },
+    "ffmpeg": {
+      "ffmpeg_path": "",
+      "ffprobe_path": "",
+      "timeout_seconds": 600
+    },
+    "analysis": {
+      "calculate_sha256": true,
+      "analyze_mp4_structure": true,
+      "analyze_codec": true,
+      "analyze_encryption": true,
+      "check_integrity": true,
+      "max_box_depth": 16,
+      "chunk_size": 1048576,
+      "max_boxes": 200000,
+      "decode_sample_seconds": 0
+    },
+    "report": {
+      "export_json": true,
+      "export_txt": true
+    },
+    "recovery": {
+      "enabled": true,
+      "validate_output": true,
+      "full_decode_validation": true,
+      "preserve_failed_output": false,
+      "allow_transcode": false,
+      "keep_all_streams": true,
+      "transcode_video_codec": "libx264",
+      "transcode_audio_codec": "aac",
+      "transcode_crf": 18,
+      "transcode_preset": "medium"
+    },
+    "decryption": {
+      "enabled": false,
+      "scheme": "unknown",
+      "algorithm": "AES",
+      "mode": "CBC",
+      "key_source": "env:MP4_SAMPLE_KEY",
+      "key_provided": true,
+      "iv_provided": false,
+      "nonce_provided": false,
+      "auth_tag_provided": false,
+      "aad_provided": false,
+      "padding": "pkcs7",
+      "encrypted_offset": 16,
+      "encrypted_length": 0,
+      "header_length": 16,
+      "trailer_length": 8,
+      "include_header": true,
+      "include_trailer": false,
+      "output_container_format": "mp4",
+      "specification_source": ""
+    },
+    "warnings": []
+  },
+  "limitations": [
+    "Phase 1 is read-only: no repair, no decryption, no DRM bypass.",
+    "Structural validity is not full ISO conformance validation.",
+    "Entropy is a statistical indicator, never proof of encryption.",
+    "Absence of findings only covers the checks that actually ran."
+  ]
+}

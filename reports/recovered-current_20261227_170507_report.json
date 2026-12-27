@@ -1,0 +1,1458 @@
+{
+  "application": {
+    "name": "MP4 Analyzer",
+    "phase": 1,
+    "version": "1.0.0"
+  },
+  "analysis": {
+    "timestamp": "2026-12-27T17:05:07+07:00",
+    "timestamp_utc": "2026-12-27T10:05:07+00:00",
+    "duration_seconds": 0.053,
+    "status": "COMPLETED_WITH_WARNINGS",
+    "input_path": "C:\\Users\\HP4\\.copilot\\session-state\\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\\files\\recovered-current.mp4",
+    "modules": [
+      {
+        "module": "file_inspector",
+        "status": "OK",
+        "duration_seconds": 0.03
+      },
+      {
+        "module": "signature_detector",
+        "status": "OK",
+        "duration_seconds": 0.0
+      },
+      {
+        "module": "mp4_structure",
+        "status": "OK",
+        "duration_seconds": 0.001
+      },
+      {
+        "module": "ffprobe_analyzer",
+        "status": "SKIPPED",
+        "duration_seconds": 0.0
+      },
+      {
+        "module": "codec_analyzer",
+        "status": "SKIPPED",
+        "duration_seconds": 0.0
+      },
+      {
+        "module": "encryption_detector",
+        "status": "OK",
+        "duration_seconds": 0.013
+      },
+      {
+        "module": "integrity_checker",
+        "status": "OK",
+        "duration_seconds": 0.0
+      }
+    ],
+    "report_files": {
+      "json": null,
+      "txt": null
+    }
+  },
+  "environment": {
+    "python_version": "3.12.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "ffmpeg": null,
+    "ffprobe": null,
+    "ffprobe_version": null
+  },
+  "file": {
+    "input_path": "C:\\Users\\HP4\\.copilot\\session-state\\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\\files\\recovered-current.mp4",
+    "resolved_path": "C:\\Users\\HP4\\.copilot\\session-state\\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\\files\\recovered-current.mp4",
+    "name": "recovered-current.mp4",
+    "stem": "recovered-current",
+    "extension": ".mp4",
+    "exists": true,
+    "is_regular_file": true,
+    "readable": true,
+    "is_empty": false,
+    "size_bytes": 15838153,
+    "size_kb": 15466.946,
+    "size_mb": 15.104,
+    "size_gb": 0.01475,
+    "size_human": "15.10 MiB",
+    "created_at": "2026-12-27T17:05:00+07:00",
+    "modified_at": "2026-12-27T17:05:01+07:00",
+    "accessed_at": "2026-12-27T17:05:01+07:00",
+    "timestamp_note": "created_at from st_birthtime.",
+    "sha256": "841ec893a2d419b14fab3050485935232178a57d4070637b06e3639361fc8d3a",
+    "sha256_status": "OK",
+    "status": "OK",
+    "findings": [],
+    "errors": [],
+    "path": "C:\\Users\\HP4\\.copilot\\session-state\\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\\files\\recovered-current.mp4"
+  },
+  "signature": {
+    "detected_format": "MP4 / ISO Base Media (ISOBMFF)",
+    "format_family": "isobmff",
+    "signature_status": "MATCH_MP4",
+    "is_isobmff": true,
+    "confidence": "HIGH",
+    "evidence": [
+      {
+        "offset": 0,
+        "hex": "00 00 00 20 66 74 79 70 69 73 6f 6d 00 00 02 00 69 73 6f 6d 69 73 6f 32 61 76 63 31 6d 70 34 31 00 00 00 08 66 72 65 65 00 f1 7a d8 6d 64 61 74 dc 00 4c 61 76 63 36 31 2e 33 2e 31 30 30 00 42",
+        "note": "first 64 bytes"
+      },
+      {
+        "offset": 0,
+        "box": {
+          "type": "ftyp",
+          "offset": 0,
+          "declared_size": 32,
+          "header_size": 8,
+          "size_field": 32,
+          "known_type": true,
+          "exceeds_file": false
+        }
+      },
+      {
+        "offset": 8,
+        "brands": {
+          "major_brand": "isom",
+          "minor_version": 512,
+          "compatible_brands": [
+            "isom",
+            "iso2",
+            "avc1",
+            "mp41",
+            "free",
+            "mdat",
+            "vc61",
+            ".3.1"
+          ]
+        }
+      }
+    ],
+    "head_hex": "00 00 00 20 66 74 79 70 69 73 6f 6d 00 00 02 00 69 73 6f 6d 69 73 6f 32 61 76 63 31 6d 70 34 31 00 00 00 08 66 72 65 65 00 f1 7a d8 6d 64 61 74 dc 00 4c 61 76 63 36 31 2e 33 2e 31 30 30 00 42",
+    "head_ascii": "... ftypisom....isomiso2avc1mp41....free..z.mdat..Lavc61.3.100.B",
+    "first_box": {
+      "type": "ftyp",
+      "offset": 0,
+      "declared_size": 32,
+      "header_size": 8,
+      "size_field": 32,
+      "known_type": true,
+      "exceeds_file": false
+    },
+    "brands": {
+      "major_brand": "isom",
+      "minor_version": 512,
+      "compatible_brands": [
+        "isom",
+        "iso2",
+        "avc1",
+        "mp41",
+        "free",
+        "mdat",
+        "vc61",
+        ".3.1"
+      ]
+    },
+    "truncated_hint": false,
+    "diagnostic": "Top-level 'ftyp' box found (major brand 'isom'). Signature matches ISOBMFF; container validity is decided by the structure module.",
+    "status": "OK",
+    "findings": [
+      {
+        "severity": "INFO",
+        "code": "SIGNATURE_NOT_VALIDATION",
+        "message": "A matching signature does not prove the container is valid or complete.",
+        "evidence": {}
+      }
+    ]
+  },
+  "container": {
+    "analyzed": true,
+    "is_isobmff": true,
+    "structure_status": "VALID_STRUCTURE",
+    "file_size": 15838153,
+    "boxes": [
+      {
+        "type": "ftyp",
+        "offset": 0,
+        "size": 32,
+        "header_size": 8,
+        "end": 32,
+        "parent": "",
+        "path": "/ftyp",
+        "depth": 0,
+        "index": 0,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "major_brand": "isom",
+          "minor_version": 512,
+          "compatible_brands": [
+            "isom",
+            "iso2",
+            "avc1",
+            "mp41"
+          ]
+        }
+      },
+      {
+        "type": "free",
+        "offset": 32,
+        "size": 8,
+        "header_size": 8,
+        "end": 40,
+        "parent": "",
+        "path": "/free",
+        "depth": 0,
+        "index": 1,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "mdat",
+        "offset": 40,
+        "size": 15825624,
+        "header_size": 8,
+        "end": 15825664,
+        "parent": "",
+        "path": "/mdat",
+        "depth": 0,
+        "index": 2,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "moov",
+        "offset": 15825664,
+        "size": 12421,
+        "header_size": 8,
+        "end": 15838085,
+        "parent": "",
+        "path": "/moov",
+        "depth": 0,
+        "index": 3,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "mvhd",
+        "offset": 15825672,
+        "size": 108,
+        "header_size": 8,
+        "end": 15825780,
+        "parent": "/moov",
+        "path": "/moov/mvhd",
+        "depth": 1,
+        "index": 4,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "version": 0,
+          "timescale": 1000,
+          "duration": 15604,
+          "duration_seconds": 15.604
+        }
+      },
+      {
+        "type": "trak",
+        "offset": 15825780,
+        "size": 3907,
+        "header_size": 8,
+        "end": 15829687,
+        "parent": "/moov",
+        "path": "/moov/trak",
+        "depth": 1,
+        "index": 5,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "tkhd",
+        "offset": 15825788,
+        "size": 92,
+        "header_size": 8,
+        "end": 15825880,
+        "parent": "/moov/trak",
+        "path": "/moov/trak/tkhd",
+        "depth": 2,
+        "index": 6,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "version": 0,
+          "track_id": 1,
+          "duration": 15600,
+          "width": 1920.0,
+          "height": 1080.0,
+          "enabled": true
+        }
+      },
+      {
+        "type": "edts",
+        "offset": 15825880,
+        "size": 36,
+        "header_size": 8,
+        "end": 15825916,
+        "parent": "/moov/trak",
+        "path": "/moov/trak/edts",
+        "depth": 2,
+        "index": 7,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "elst",
+        "offset": 15825888,
+        "size": 28,
+        "header_size": 8,
+        "end": 15825916,
+        "parent": "/moov/trak/edts",
+        "path": "/moov/trak/edts/elst",
+        "depth": 3,
+        "index": 8,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "mdia",
+        "offset": 15825916,
+        "size": 3771,
+        "header_size": 8,
+        "end": 15829687,
+        "parent": "/moov/trak",
+        "path": "/moov/trak/mdia",
+        "depth": 2,
+        "index": 9,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "mdhd",
+        "offset": 15825924,
+        "size": 32,
+        "header_size": 8,
+        "end": 15825956,
+        "parent": "/moov/trak/mdia",
+        "path": "/moov/trak/mdia/mdhd",
+        "depth": 3,
+        "index": 10,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "version": 0,
+          "timescale": 15360,
+          "duration": 239616,
+          "language": "und",
+          "duration_seconds": 15.6
+        }
+      },
+      {
+        "type": "hdlr",
+        "offset": 15825956,
+        "size": 45,
+        "header_size": 8,
+        "end": 15826001,
+        "parent": "/moov/trak/mdia",
+        "path": "/moov/trak/mdia/hdlr",
+        "depth": 3,
+        "index": 11,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "handler_type": "vide",
+          "name": "VideoHandler"
+        }
+      },
+      {
+        "type": "minf",
+        "offset": 15826001,
+        "size": 3686,
+        "header_size": 8,
+        "end": 15829687,
+        "parent": "/moov/trak/mdia",
+        "path": "/moov/trak/mdia/minf",
+        "depth": 3,
+        "index": 12,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "vmhd",
+        "offset": 15826009,
+        "size": 20,
+        "header_size": 8,
+        "end": 15826029,
+        "parent": "/moov/trak/mdia/minf",
+        "path": "/moov/trak/mdia/minf/vmhd",
+        "depth": 4,
+        "index": 13,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "dinf",
+        "offset": 15826029,
+        "size": 36,
+        "header_size": 8,
+        "end": 15826065,
+        "parent": "/moov/trak/mdia/minf",
+        "path": "/moov/trak/mdia/minf/dinf",
+        "depth": 4,
+        "index": 14,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "dref",
+        "offset": 15826037,
+        "size": 28,
+        "header_size": 8,
+        "end": 15826065,
+        "parent": "/moov/trak/mdia/minf/dinf",
+        "path": "/moov/trak/mdia/minf/dinf/dref",
+        "depth": 5,
+        "index": 15,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "stbl",
+        "offset": 15826065,
+        "size": 3622,
+        "header_size": 8,
+        "end": 15829687,
+        "parent": "/moov/trak/mdia/minf",
+        "path": "/moov/trak/mdia/minf/stbl",
+        "depth": 4,
+        "index": 16,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "stsd",
+        "offset": 15826073,
+        "size": 210,
+        "header_size": 8,
+        "end": 15826283,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stsd",
+        "depth": 5,
+        "index": 17,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {
+          "entry_count": 1
+        }
+      },
+      {
+        "type": "avc1",
+        "offset": 15826089,
+        "size": 194,
+        "header_size": 8,
+        "end": 15826283,
+        "parent": "/moov/trak/mdia/minf/stbl/stsd",
+        "path": "/moov/trak/mdia/minf/stbl/stsd/avc1",
+        "depth": 6,
+        "index": 18,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "avcC",
+        "offset": 15826175,
+        "size": 69,
+        "header_size": 8,
+        "end": 15826244,
+        "parent": "/moov/trak/mdia/minf/stbl/stsd/avc1",
+        "path": "/moov/trak/mdia/minf/stbl/stsd/avc1/avcC",
+        "depth": 7,
+        "index": 19,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "colr",
+        "offset": 15826244,
+        "size": 19,
+        "header_size": 8,
+        "end": 15826263,
+        "parent": "/moov/trak/mdia/minf/stbl/stsd/avc1",
+        "path": "/moov/trak/mdia/minf/stbl/stsd/avc1/colr",
+        "depth": 7,
+        "index": 20,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "btrt",
+        "offset": 15826263,
+        "size": 20,
+        "header_size": 8,
+        "end": 15826283,
+        "parent": "/moov/trak/mdia/minf/stbl/stsd/avc1",
+        "path": "/moov/trak/mdia/minf/stbl/stsd/avc1/btrt",
+        "depth": 7,
+        "index": 21,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "stts",
+        "offset": 15826283,
+        "size": 24,
+        "header_size": 8,
+        "end": 15826307,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stts",
+        "depth": 5,
+        "index": 22,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "entry_count": 1
+        }
+      },
+      {
+        "type": "stss",
+        "offset": 15826307,
+        "size": 32,
+        "header_size": 8,
+        "end": 15826339,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stss",
+        "depth": 5,
+        "index": 23,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "entry_count": 4
+        }
+      },
+      {
+        "type": "stsc",
+        "offset": 15826339,
+        "size": 88,
+        "header_size": 8,
+        "end": 15826427,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stsc",
+        "depth": 5,
+        "index": 24,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "entry_count": 6
+        }
+      },
+      {
+        "type": "stsz",
+        "offset": 15826427,
+        "size": 1892,
+        "header_size": 8,
+        "end": 15828319,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stsz",
+        "depth": 5,
+        "index": 25,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "sample_size": 0,
+          "sample_count": 468
+        }
+      },
+      {
+        "type": "stco",
+        "offset": 15828319,
+        "size": 1368,
+        "header_size": 8,
+        "end": 15829687,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stco",
+        "depth": 5,
+        "index": 26,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "entry_count": 338
+        }
+      },
+      {
+        "type": "trak",
+        "offset": 15829687,
+        "size": 8101,
+        "header_size": 8,
+        "end": 15837788,
+        "parent": "/moov",
+        "path": "/moov/trak",
+        "depth": 1,
+        "index": 27,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "tkhd",
+        "offset": 15829695,
+        "size": 92,
+        "header_size": 8,
+        "end": 15829787,
+        "parent": "/moov/trak",
+        "path": "/moov/trak/tkhd",
+        "depth": 2,
+        "index": 28,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "version": 0,
+          "track_id": 2,
+          "duration": 15604,
+          "width": 0.0,
+          "height": 0.0,
+          "enabled": true
+        }
+      },
+      {
+        "type": "edts",
+        "offset": 15829787,
+        "size": 36,
+        "header_size": 8,
+        "end": 15829823,
+        "parent": "/moov/trak",
+        "path": "/moov/trak/edts",
+        "depth": 2,
+        "index": 29,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "elst",
+        "offset": 15829795,
+        "size": 28,
+        "header_size": 8,
+        "end": 15829823,
+        "parent": "/moov/trak/edts",
+        "path": "/moov/trak/edts/elst",
+        "depth": 3,
+        "index": 30,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "mdia",
+        "offset": 15829823,
+        "size": 7965,
+        "header_size": 8,
+        "end": 15837788,
+        "parent": "/moov/trak",
+        "path": "/moov/trak/mdia",
+        "depth": 2,
+        "index": 31,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "mdhd",
+        "offset": 15829831,
+        "size": 32,
+        "header_size": 8,
+        "end": 15829863,
+        "parent": "/moov/trak/mdia",
+        "path": "/moov/trak/mdia/mdhd",
+        "depth": 3,
+        "index": 32,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "version": 0,
+          "timescale": 44100,
+          "duration": 689153,
+          "language": "und",
+          "duration_seconds": 15.627052
+        }
+      },
+      {
+        "type": "hdlr",
+        "offset": 15829863,
+        "size": 45,
+        "header_size": 8,
+        "end": 15829908,
+        "parent": "/moov/trak/mdia",
+        "path": "/moov/trak/mdia/hdlr",
+        "depth": 3,
+        "index": 33,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "handler_type": "soun",
+          "name": "SoundHandler"
+        }
+      },
+      {
+        "type": "minf",
+        "offset": 15829908,
+        "size": 7880,
+        "header_size": 8,
+        "end": 15837788,
+        "parent": "/moov/trak/mdia",
+        "path": "/moov/trak/mdia/minf",
+        "depth": 3,
+        "index": 34,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "smhd",
+        "offset": 15829916,
+        "size": 16,
+        "header_size": 8,
+        "end": 15829932,
+        "parent": "/moov/trak/mdia/minf",
+        "path": "/moov/trak/mdia/minf/smhd",
+        "depth": 4,
+        "index": 35,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "dinf",
+        "offset": 15829932,
+        "size": 36,
+        "header_size": 8,
+        "end": 15829968,
+        "parent": "/moov/trak/mdia/minf",
+        "path": "/moov/trak/mdia/minf/dinf",
+        "depth": 4,
+        "index": 36,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "dref",
+        "offset": 15829940,
+        "size": 28,
+        "header_size": 8,
+        "end": 15829968,
+        "parent": "/moov/trak/mdia/minf/dinf",
+        "path": "/moov/trak/mdia/minf/dinf/dref",
+        "depth": 5,
+        "index": 37,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "stbl",
+        "offset": 15829968,
+        "size": 7820,
+        "header_size": 8,
+        "end": 15837788,
+        "parent": "/moov/trak/mdia/minf",
+        "path": "/moov/trak/mdia/minf/stbl",
+        "depth": 4,
+        "index": 38,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "stsd",
+        "offset": 15829976,
+        "size": 126,
+        "header_size": 8,
+        "end": 15830102,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stsd",
+        "depth": 5,
+        "index": 39,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {
+          "entry_count": 1
+        }
+      },
+      {
+        "type": "mp4a",
+        "offset": 15829992,
+        "size": 110,
+        "header_size": 8,
+        "end": 15830102,
+        "parent": "/moov/trak/mdia/minf/stbl/stsd",
+        "path": "/moov/trak/mdia/minf/stbl/stsd/mp4a",
+        "depth": 6,
+        "index": 40,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "esds",
+        "offset": 15830028,
+        "size": 54,
+        "header_size": 8,
+        "end": 15830082,
+        "parent": "/moov/trak/mdia/minf/stbl/stsd/mp4a",
+        "path": "/moov/trak/mdia/minf/stbl/stsd/mp4a/esds",
+        "depth": 7,
+        "index": 41,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "btrt",
+        "offset": 15830082,
+        "size": 20,
+        "header_size": 8,
+        "end": 15830102,
+        "parent": "/moov/trak/mdia/minf/stbl/stsd/mp4a",
+        "path": "/moov/trak/mdia/minf/stbl/stsd/mp4a/btrt",
+        "depth": 7,
+        "index": 42,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "stts",
+        "offset": 15830102,
+        "size": 40,
+        "header_size": 8,
+        "end": 15830142,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stts",
+        "depth": 5,
+        "index": 43,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "entry_count": 3
+        }
+      },
+      {
+        "type": "stsc",
+        "offset": 15830142,
+        "size": 3520,
+        "header_size": 8,
+        "end": 15833662,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stsc",
+        "depth": 5,
+        "index": 44,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "entry_count": 292
+        }
+      },
+      {
+        "type": "stsz",
+        "offset": 15833662,
+        "size": 2712,
+        "header_size": 8,
+        "end": 15836374,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stsz",
+        "depth": 5,
+        "index": 45,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "sample_size": 0,
+          "sample_count": 673
+        }
+      },
+      {
+        "type": "stco",
+        "offset": 15836374,
+        "size": 1360,
+        "header_size": 8,
+        "end": 15837734,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/stco",
+        "depth": 5,
+        "index": 46,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "entry_count": 336
+        }
+      },
+      {
+        "type": "sgpd",
+        "offset": 15837734,
+        "size": 26,
+        "header_size": 8,
+        "end": 15837760,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/sgpd",
+        "depth": 5,
+        "index": 47,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "sbgp",
+        "offset": 15837760,
+        "size": 28,
+        "header_size": 8,
+        "end": 15837788,
+        "parent": "/moov/trak/mdia/minf/stbl",
+        "path": "/moov/trak/mdia/minf/stbl/sbgp",
+        "depth": 5,
+        "index": 48,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "udta",
+        "offset": 15837788,
+        "size": 297,
+        "header_size": 8,
+        "end": 15838085,
+        "parent": "/moov",
+        "path": "/moov/udta",
+        "depth": 1,
+        "index": 49,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "meta",
+        "offset": 15837796,
+        "size": 289,
+        "header_size": 8,
+        "end": 15838085,
+        "parent": "/moov/udta",
+        "path": "/moov/udta/meta",
+        "depth": 2,
+        "index": 50,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": true,
+        "issues": [],
+        "details": {
+          "meta_layout": "FullBox (4-byte version/flags skipped)"
+        }
+      },
+      {
+        "type": "hdlr",
+        "offset": 15837808,
+        "size": 33,
+        "header_size": 8,
+        "end": 15837841,
+        "parent": "/moov/udta/meta",
+        "path": "/moov/udta/meta/hdlr",
+        "depth": 3,
+        "index": 51,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {
+          "handler_type": "mdta",
+          "name": ""
+        }
+      },
+      {
+        "type": "keys",
+        "offset": 15837841,
+        "size": 93,
+        "header_size": 8,
+        "end": 15837934,
+        "parent": "/moov/udta/meta",
+        "path": "/moov/udta/meta/keys",
+        "depth": 3,
+        "index": 52,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "ilst",
+        "offset": 15837934,
+        "size": 151,
+        "header_size": 8,
+        "end": 15838085,
+        "parent": "/moov/udta/meta",
+        "path": "/moov/udta/meta/ilst",
+        "depth": 3,
+        "index": 53,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      },
+      {
+        "type": "bdve",
+        "offset": 15838085,
+        "size": 68,
+        "header_size": 8,
+        "end": 15838153,
+        "parent": "",
+        "path": "/bdve",
+        "depth": 0,
+        "index": 54,
+        "valid": true,
+        "truncated": false,
+        "extends_to_eof": false,
+        "is_container": false,
+        "issues": [],
+        "details": {}
+      }
+    ],
+    "box_count": 55,
+    "top_level": [
+      "ftyp",
+      "free",
+      "mdat",
+      "moov",
+      "bdve"
+    ],
+    "has_ftyp": true,
+    "has_moov": true,
+    "has_mdat": true,
+    "moov_offset": 15825664,
+    "mdat_offset": 40,
+    "moov_after_mdat": true,
+    "fragmented": false,
+    "track_count": 2,
+    "unknown_box_types": [
+      "bdve"
+    ],
+    "parsed_bytes": 15838153,
+    "unparsed_regions": [],
+    "warnings": [],
+    "limits": {
+      "max_depth": 16,
+      "max_boxes": 200000
+    },
+    "status": "OK",
+    "findings": [
+      {
+        "severity": "INFO",
+        "code": "MOOV_AFTER_MDAT",
+        "message": "'moov' is placed after 'mdat' (not fast-start; fine for local playback).",
+        "evidence": {}
+      },
+      {
+        "severity": "INFO",
+        "code": "UNKNOWN_BOXES",
+        "message": "Unknown box types present; extension boxes are not errors by themselves.",
+        "evidence": {
+          "types": [
+            "bdve"
+          ]
+        }
+      }
+    ],
+    "format": "MP4 / ISO Base Media (ISOBMFF)"
+  },
+  "streams": [],
+  "format_metadata": {},
+  "codec_analysis": {
+    "analyzed": false,
+    "video": [],
+    "audio": [],
+    "subtitle": [],
+    "decoder_support": {},
+    "compatibility": [],
+    "summary": "",
+    "status": "SKIPPED",
+    "findings": [
+      {
+        "severity": "INFO",
+        "code": "CODEC_SKIPPED",
+        "message": "No FFprobe stream data available; codec analysis not performed.",
+        "evidence": {}
+      }
+    ]
+  },
+  "encryption_analysis": {
+    "status": "NOT_DETECTED",
+    "confidence": "HIGH",
+    "evidence": [],
+    "protection_schemes": [],
+    "drm_systems": [],
+    "encrypted_sample_entries": [],
+    "key_ids": [],
+    "algorithm_claim": {
+      "algorithm": null,
+      "basis": "NONE",
+      "certainty": "UNKNOWN",
+      "key_length": "UNKNOWN",
+      "note": "No algorithm is asserted without protection-scheme metadata."
+    },
+    "entropy": {
+      "sampled": true,
+      "region": "mdat payload",
+      "windows": 8,
+      "window_size": 65536,
+      "mean_bits_per_byte": 7.9968,
+      "max_bits_per_byte": 7.997,
+      "min_bits_per_byte": 7.996,
+      "interpretation": "Statistical indicator only (max is 8.0).",
+      "disclaimer": "High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material."
+    },
+    "notes": [
+      "High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material.",
+      "No CENC/DRM markers found in the parsed boxes. This does not exclude protection applied outside the MP4 container (transport or application level)."
+    ],
+    "recommendations": [],
+    "module_status": "OK",
+    "findings": [
+      {
+        "severity": "INFO",
+        "code": "ENTROPY_INFO",
+        "message": "Mean payload entropy 7.9968 bits/byte. High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material.",
+        "evidence": {
+          "mean_bits_per_byte": 7.9968,
+          "max_bits_per_byte": 7.997,
+          "windows": 8
+        }
+      }
+    ]
+  },
+  "integrity_analysis": {
+    "status": "INCONCLUSIVE",
+    "verdict": "INCONCLUSIVE",
+    "checks": [
+      {
+        "check": "non_empty_file",
+        "result": "PASS",
+        "detail": "15838153 bytes present.",
+        "evidence": {}
+      },
+      {
+        "check": "content_is_media",
+        "result": "PASS",
+        "detail": "Signature: MP4 / ISO Base Media (ISOBMFF).",
+        "evidence": {}
+      },
+      {
+        "check": "box_boundaries",
+        "result": "PASS",
+        "detail": "All parsed boxes have valid sizes and boundaries.",
+        "evidence": {}
+      },
+      {
+        "check": "truncated_boxes",
+        "result": "PASS",
+        "detail": "No box declares data beyond the file end.",
+        "evidence": {}
+      },
+      {
+        "check": "required_boxes",
+        "result": "PASS",
+        "detail": "Required top-level boxes present (or fragmented layout).",
+        "evidence": {}
+      },
+      {
+        "check": "byte_coverage",
+        "result": "PASS",
+        "detail": "Top-level boxes cover the whole file.",
+        "evidence": {}
+      },
+      {
+        "check": "ffprobe_metadata",
+        "result": "SKIPPED",
+        "detail": "FFprobe did not run.",
+        "evidence": {}
+      },
+      {
+        "check": "ffmpeg_decode",
+        "result": "SKIPPED",
+        "detail": "FFmpeg not available; decode check not performed.",
+        "evidence": {}
+      }
+    ],
+    "decode_check": {
+      "executed": false,
+      "command": [],
+      "returncode": null,
+      "timed_out": false,
+      "scope": "full file",
+      "stderr_line_count": 0,
+      "categories": {},
+      "note": "FFmpeg executable not found."
+    },
+    "error_summary": {},
+    "incomplete_download_indicators": [],
+    "module_status": "OK",
+    "findings": [
+      {
+        "severity": "INFO",
+        "code": "SINGLE_FAILURE_NOT_FINAL",
+        "message": "One failed check does not prove the whole file is unusable; see the per-check results.",
+        "evidence": {}
+      }
+    ]
+  },
+  "diagnosis": {
+    "primary_issue": "Inconclusive: not all checks could run",
+    "severity": "INFO",
+    "confidence": "LOW",
+    "possible_causes": [
+      "FFprobe is not installed, so stream-level facts are unknown."
+    ],
+    "recommendations": [
+      "Install FFmpeg/FFprobe and re-run the analysis for a complete report."
+    ],
+    "evidence_modules": [
+      "orchestrator"
+    ],
+    "scope_note": "Conclusions are limited to the evidence collected in this run."
+  },
+  "errors": [],
+  "config": {
+    "source_path": "D:\\HungQuoc\\GiaiMaHoa\\config\\config.example.toml",
+    "local_overlay": "D:\\HungQuoc\\GiaiMaHoa\\config\\config.local.toml",
+    "general": {
+      "output_directory": "D:\\HungQuoc\\GiaiMaHoa\\output\\recovered",
+      "temporary_directory": "D:\\HungQuoc\\GiaiMaHoa\\output\\temporary",
+      "report_directory": "D:\\HungQuoc\\GiaiMaHoa\\reports",
+      "log_directory": "D:\\HungQuoc\\GiaiMaHoa\\logs",
+      "preserve_original": true
+    },
+    "ffmpeg": {
+      "ffmpeg_path": "",
+      "ffprobe_path": "",
+      "timeout_seconds": 600
+    },
+    "analysis": {
+      "calculate_sha256": true,
+      "analyze_mp4_structure": true,
+      "analyze_codec": true,
+      "analyze_encryption": true,
+      "check_integrity": true,
+      "max_box_depth": 16,
+      "chunk_size": 1048576,
+      "max_boxes": 200000,
+      "decode_sample_seconds": 0
+    },
+    "report": {
+      "export_json": true,
+      "export_txt": true
+    },
+    "recovery": {
+      "enabled": true,
+      "validate_output": true,
+      "full_decode_validation": true,
+      "preserve_failed_output": false,
+      "allow_transcode": false,
+      "keep_all_streams": true,
+      "transcode_video_codec": "libx264",
+      "transcode_audio_codec": "aac",
+      "transcode_crf": 18,
+      "transcode_preset": "medium"
+    },
+    "decryption": {
+      "enabled": false,
+      "scheme": "unknown",
+      "algorithm": "AES",
+      "mode": "CBC",
+      "key_source": "env:MP4_SAMPLE_KEY",
+      "key_provided": true,
+      "iv_provided": false,
+      "nonce_provided": false,
+      "auth_tag_provided": false,
+      "aad_provided": false,
+      "padding": "pkcs7",
+      "encrypted_offset": 16,
+      "encrypted_length": 0,
+      "header_length": 16,
+      "trailer_length": 8,
+      "include_header": true,
+      "include_trailer": false,
+      "output_container_format": "mp4",
+      "specification_source": ""
+    },
+    "warnings": []
+  },
+  "limitations": [
+    "Phase 1 is read-only: no repair, no decryption, no DRM bypass.",
+    "Structural validity is not full ISO conformance validation.",
+    "Entropy is a statistical indicator, never proof of encryption.",
+    "Absence of findings only covers the checks that actually ran."
+  ]
+}

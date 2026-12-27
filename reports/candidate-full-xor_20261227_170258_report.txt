@@ -1,0 +1,185 @@
+==============================================================================
+                    MP4 ANALYZER - PHASE 1 ANALYSIS REPORT                    
+==============================================================================
+
+==============================================================================
+1. GENERAL INFORMATION
+==============================================================================
+  Application               : MP4 Analyzer v1.0.0 (Phase 1)
+  Analysis timestamp        : 2026-12-27T17:02:58+07:00
+  UTC timestamp             : 2026-12-27T10:02:58+00:00
+  Duration (s)              : 0.056
+  Overall status            : COMPLETED_WITH_WARNINGS
+  Python                    : 3.12.0
+  Platform                  : Windows-11-10.0.26300-SP0
+  FFprobe                   : UNKNOWN
+  FFmpeg                    : UNKNOWN
+  Mode                      : READ-ONLY (original file is never modified)
+
+  Module execution:
+    - file_inspector         OK       0.032s 
+    - signature_detector     OK       0.0s 
+    - mp4_structure          PARTIAL  0.0s 
+    - ffprobe_analyzer       SKIPPED  0.0s 
+    - codec_analyzer         SKIPPED  0.0s 
+    - encryption_detector    OK       0.014s 
+    - integrity_checker      OK       0.0s 
+
+==============================================================================
+2. FILE INFORMATION
+==============================================================================
+  File name                 : candidate-full-xor.mp4
+  Path                      : C:\Users\HP4\.copilot\session-state\bd0797c5-ced1-40e9-b3b9-689dafaf01c5\files\candidate-full-xor.mp4
+  Extension                 : .mp4
+  Size (bytes)              : 15838153
+  Size (human)              : 15.10 MiB
+  Size (KB/MB/GB)           : 15466.946 / 15.104 / 0.01475
+  Created                   : 2026-12-27T17:02:54+07:00
+  Modified                  : 2026-12-27T17:02:54+07:00
+  Timestamp note            : created_at from st_birthtime.
+  SHA-256                   : cffe730a11363b930b732a2c19b80f462e3b8031c326339eaafd0b443fd97f1f
+  SHA-256 status            : OK
+  Regular file              : True
+  Readable                  : True
+  Empty                     : False
+  (no findings)
+
+==============================================================================
+3. SIGNATURE ANALYSIS
+==============================================================================
+  Detected format           : MP4 / ISO Base Media (ISOBMFF)
+  Signature status          : MATCH_MP4
+  ISOBMFF family            : True
+  Confidence                : HIGH
+  Truncation hint           : False
+  First 64 bytes (hex)      : 00 00 00 20 66 74 79 70 69 73 6f 6d 00 00 02 00 69 73 6f 6d 69 73 6f 32 61 76 63 31 6d 70 34 31 00 00 00 08 66 72 65 65 00 f1 7a d8 6d 64 61 74 dc 00 4c 61 76 63 36 31 2e 33 2e 31 30 30 00 42
+  First 64 bytes (ascii)    : ... ftypisom....isomiso2avc1mp41....free..z.mdat..Lavc61.3.100.B
+  Diagnostic                : Top-level 'ftyp' box found (major brand 'isom'). Signature matches ISOBMFF; container validity is decided by the structure module.
+  Brands                    : {'major_brand': 'isom', 'minor_version': 512, 'compatible_brands': ['isom', 'iso2', 'avc1', 'mp41', 'free', 'mdat', 'vc61', '.3.1']}
+  [INFO] SIGNATURE_NOT_VALIDATION: A matching signature does not prove the container is valid or complete.
+
+==============================================================================
+4. MP4 CONTAINER ANALYSIS
+==============================================================================
+  Container format          : MP4 / ISO Base Media (ISOBMFF)
+  Structure status          : INVALID_STRUCTURE
+  Box count                 : 4
+  Top-level order           : ftyp, free, mdat, UWWN
+  ftyp / moov / mdat        : True / False / True
+  moov after mdat           : False
+  Fragmented                : False
+  Track count               : 0
+  Unknown box types         : UWWN
+  Parsed bytes              : 15838153 / 15838153
+  Unparsed regions:
+    - 15825664..15838153 : invalid box
+  [ERROR] INVALID_BOX: Box 'UWWN' at offset 15825664 is invalid: declared end 959022013 exceeds boundary 15838153
+      evidence: offset=15825664, declared_size=943196349, boundary=15838153
+  [ERROR] MISSING_MOOV: No 'moov' box: the movie metadata is missing (unplayable/truncated).
+  [INFO] UNKNOWN_BOXES: Unknown box types present; extension boxes are not errors by themselves.
+      evidence: types=['UWWN']
+
+==============================================================================
+5. BOX STRUCTURE
+==============================================================================
+  TYPE             OFFSET         SIZE  HDR  FLAGS / PATH
+  ------------------------------------------------------------------------------
+  ftyp                  0           32    8  /ftyp 
+                                                 major_brand=isom, minor_version=512, compatible_brands=['isom', 'iso2', 'avc1', 'mp41']
+  free                 32            8    8  /free 
+  mdat                 40     15825624    8  /mdat 
+  UWWN           15825664    943196349    8  /UWWN INVALID TRUNCATED
+
+==============================================================================
+6. VIDEO STREAM ANALYSIS
+==============================================================================
+  (no video stream reported)
+
+==============================================================================
+7. AUDIO STREAM ANALYSIS
+==============================================================================
+  (no audio stream reported)
+
+==============================================================================
+8. CODEC COMPATIBILITY
+==============================================================================
+  Summary                   : 
+  [INFO] CODEC_SKIPPED: No FFprobe stream data available; codec analysis not performed.
+
+==============================================================================
+9. ENCRYPTION ANALYSIS
+==============================================================================
+  Status                    : INCONCLUSIVE
+  Evidence confidence       : LOW
+  Algorithm claim           : NONE DECLARED
+  Claim basis               : NONE
+  Key length                : UNKNOWN
+  Entropy mean/max          : 7.9968 / 7.997 bits/byte
+      High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material.
+  NOTE: High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material.
+  [WARNING] ENC_STRUCTURE_DAMAGED: Container structure is damaged/incomplete; encryption state cannot be decided.
+  [INFO] ENTROPY_INFO: Mean payload entropy 7.9968 bits/byte. High entropy does NOT prove encryption: compressed video/audio is normally high-entropy too. Entropy cannot reveal an algorithm, a key, or any decryption material.
+      evidence: mean_bits_per_byte=7.9968, max_bits_per_byte=7.997, windows=8
+
+==============================================================================
+10. INTEGRITY ANALYSIS
+==============================================================================
+  Integrity status          : ERRORS
+  Verdict                   : STRUCTURALLY_DAMAGED
+  [PASS   ] non_empty_file           15838153 bytes present.
+  [PASS   ] content_is_media         Signature: MP4 / ISO Base Media (ISOBMFF).
+  [FAIL   ] box_boundaries           1 invalid box(es).
+  [FAIL   ] truncated_boxes          1 box(es) cut by end of file.
+  [FAIL   ] required_boxes           Missing boxes: moov.
+  [PASS   ] byte_coverage            Top-level boxes cover the whole file.
+  [SKIPPED] ffprobe_metadata         FFprobe did not run.
+  [SKIPPED] ffmpeg_decode            FFmpeg not available; decode check not performed.
+  ------------------------------------------------------------------------------
+  Decode executed           : False
+  Decode scope              : full file
+  Return code               : UNKNOWN
+  Timed out                 : False
+  stderr lines              : 0
+  Note                      : FFmpeg executable not found.
+  Incomplete-download indicators:
+    - Declared box sizes exceed the available bytes.
+    - Missing 'moov': metadata never written/downloaded.
+  [INFO] SINGLE_FAILURE_NOT_FINAL: One failed check does not prove the whole file is unusable; see the per-check results.
+  [WARNING] INCOMPLETE_DOWNLOAD_SIGNS: Indicators consistent with an incomplete or failed download.
+      evidence: indicators=['Declared box sizes exceed the available bytes.', "Missing 'moov': metadata never written/downloaded."]
+
+==============================================================================
+11. ERROR LOG SUMMARY
+==============================================================================
+  (no module-level errors)
+  signature| Top-level 'ftyp' box found (major brand 'isom'). Signature matches ISOBMFF; container validity is decided by the structure module.
+
+==============================================================================
+12. FINAL DIAGNOSIS
+==============================================================================
+  Primary issue             : MP4 container is structurally damaged or truncated
+  Severity                  : ERROR
+  Confidence                : HIGH
+  Possible causes:
+    - Box sizes/offsets are invalid or exceed the file size.
+    - The transfer stopped before the file was complete.
+    - At least one box is cut by the end of file.
+  Scope note: Conclusions are limited to the evidence collected in this run.
+
+==============================================================================
+13. RECOMMENDED ACTIONS
+==============================================================================
+  1. Compare SHA-256 with the source copy.
+  2. Re-transfer the file using a resumable method.
+  3. Keep the original untouched; work on a copy for any future repair (Phase 2).
+
+------------------------------------------------------------------------------
+LIMITATIONS
+  - Phase 1 is read-only: no repair, no decryption, no DRM bypass.
+  - Structural validity is not full ISO conformance validation.
+  - Entropy is a statistical indicator, never proof of encryption.
+  - Absence of findings only covers the checks that actually ran.
+
+==============================================================================
+End of report - Phase 1 performs analysis only.
+==============================================================================
