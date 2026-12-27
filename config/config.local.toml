@@ -1,0 +1,16 @@
+# LOCAL ONLY - this file is git-ignored. Never share it, never paste it into issues.
+# Preferred: leave key_hex empty and use an environment variable instead.
+
+[decryption]
+enabled = false
+scheme = "unknown"
+specification_source = ""
+algorithm = "AES"
+mode = "CBC"
+key_env_var = "MP4_SAMPLE_KEY"   # export/set this in your shell before running
+key_hex = ""                     # only if you cannot use an environment variable
+iv_hex = ""
+padding = "pkcs7"
+header_length = 16
+encrypted_offset = 16
+trailer_length = 8

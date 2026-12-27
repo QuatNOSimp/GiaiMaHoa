@@ -1,0 +1,68 @@
+# MP4 Analyzer & Recovery Tool - Phase 1 + Phase 2 example configuration.
+# Copy to config/config.toml (non-secret settings).
+# Put secrets ONLY in config/config.local.toml (git-ignored) or an environment variable.
+
+[general]
+preserve_original = true            # Phase 1 & 2 never modify the source, regardless of this flag
+output_directory = "output/recovered"
+temporary_directory = "output/temporary"
+report_directory = "reports"
+log_directory = "logs"
+
+[ffmpeg]
+ffmpeg_path = ""                    # empty -> search PATH
+ffprobe_path = ""
+timeout_seconds = 600
+
+[analysis]                          # Phase 1 (unchanged)
+calculate_sha256 = true
+analyze_mp4_structure = true
+analyze_codec = true
+analyze_encryption = true
+check_integrity = true
+max_box_depth = 16
+chunk_size = 1048576
+max_boxes = 200000
+decode_sample_seconds = 0
+
+[report]
+export_json = true
+export_txt = true
+
+[recovery]                          # Phase 2
+enabled = true
+validate_output = true              # mandatory gate before publishing output
+full_decode_validation = true       # false = quick 5s decode (weaker guarantee)
+preserve_failed_output = false      # true -> keep unverified output in output/temporary/quarantine
+allow_transcode = false             # lossy re-encoding requires explicit consent
+keep_all_streams = true
+transcode_video_codec = "libx264"
+transcode_audio_codec = "aac"
+transcode_crf = 18                  # lower = better quality/larger file
+transcode_preset = "medium"
+
+[decryption]                        # Phase 2 - disabled until fully specified
+enabled = false
+scheme = "unknown"                  # name of the DOCUMENTED scheme, e.g. "custom-myfmt-v1"
+specification_source = ""           # reference to the sender's format document (required)
+
+algorithm = ""                      # "AES"
+mode = ""                           # "CBC" | "CTR" | "GCM"   (ECB is refused)
+
+key_hex = ""                        # SECRET - prefer key_env_var; keep only in config.local.toml
+key_env_var = ""                    # e.g. "MP4_SAMPLE_KEY"; environment wins over key_hex
+
+iv_hex = ""                         # CBC: 16-byte IV | CTR: full 16-byte initial counter block
+nonce_hex = ""                      # GCM: 12 bytes recommended
+auth_tag_hex = ""                   # GCM: 16-byte tag
+aad_hex = ""                        # GCM: optional additional authenticated data
+
+padding = ""                        # "pkcs7" (CBC only) or "none"
+
+encrypted_offset = 0                # documented byte layout - never guessed
+encrypted_length = 0                # 0 = file_size - encrypted_offset - trailer_length
+header_length = 0
+trailer_length = 0
+include_header = true               # copy the plain prefix into the output
+include_trailer = false             # copy the plain trailer into the output
+output_container_format = "mp4"
